@@ -1,4 +1,4 @@
-import { Suspense, useEffect, useMemo, useRef } from 'react'
+import { Suspense, useEffect, useMemo, useRef, useState } from 'react'
 import type { RefObject } from 'react'
 import { AdaptiveDpr, Html, Line, OrbitControls, Stars, useGLTF, useTexture } from '@react-three/drei'
 import { Canvas, useFrame, useThree } from '@react-three/fiber'
@@ -987,9 +987,21 @@ function CameraFraming({ focused }: { focused: boolean }) {
 }
 
 export default function SolarSystemScene(props: Parameters<typeof Scene>[0]) {
+  const containerRef = useRef<HTMLDivElement>(null)
+  const [onScreen, setOnScreen] = useState(true)
+
+  // Stop rendering while the hero is scrolled away so the rest of the page stays smooth.
+  useEffect(() => {
+    const element = containerRef.current
+    if (!element) return
+    const observer = new IntersectionObserver(([entry]) => setOnScreen(entry.isIntersecting))
+    observer.observe(element)
+    return () => observer.disconnect()
+  }, [])
+
   return (
-    <div className="scene" aria-hidden="true">
-      <Canvas camera={{ position: HOME_CAMERA_POSITION.toArray(), fov: 46, near: 0.1, far: 120 }} dpr={[1, 1.5]} gl={{ antialias: true, alpha: false, powerPreference: 'high-performance' }}>
+    <div ref={containerRef} className="scene" aria-hidden="true">
+      <Canvas frameloop={onScreen ? 'always' : 'never'} camera={{ position: HOME_CAMERA_POSITION.toArray(), fov: 46, near: 0.1, far: 120 }} dpr={[1, 1.5]} gl={{ antialias: true, alpha: false, powerPreference: 'high-performance' }}>
         <Scene {...props} />
       </Canvas>
     </div>

@@ -1,7 +1,4 @@
 import dagensDemo from './assets/gifs/Dagens/Dagens.mp4'
-import dashboardDemo from './assets/gifs/W-Tracker/Dashboard.mp4'
-import coachDemo from './assets/gifs/W-Tracker/Coach and calender.mp4'
-import routinesDemo from './assets/gifs/W-Tracker/Routines and log.mp4'
 
 export type Project = {
   id: string
@@ -16,6 +13,8 @@ export type Project = {
   previewImage?: string
   detailImages?: string[]
   detailDemos?: { src: string; label: string; caption: string }[]
+  // Mobile screenshots (390 × 844 at 2x) shown in a swipeable phone frame.
+  phoneScreens?: { src: string; label: string; caption: string }[]
   detailCaption?: string
   languages: { name: string; percent: number; color: string }[]
   // Frameworks, libraries, and services. Languages are already in `languages`.
@@ -35,10 +34,15 @@ export const projects: Project[] = [
     codeUrl: 'https://github.com/Felixpj8h/W-Tracker',
     demoUrl: 'https://workout.felixjohannessen.no/demo',
     previewImage: '/projects/w-tracker-dashboard.png',
-    detailDemos: [
-      { src: dashboardDemo, label: 'Dashboard', caption: 'Bodyweight, weekly activity, and training volume at a glance.' },
-      { src: routinesDemo, label: 'Routines & logging', caption: 'Organize workout routines, start a session, and log your sets.' },
-      { src: coachDemo, label: 'Coach & calendar', caption: 'Ask questions about your training, review suggested changes, and plan upcoming workouts.' },
+    phoneScreens: [
+      { src: '/projects/jern-mobile/dashboard.webp', label: 'Dashboard', caption: 'This week’s bodyweight, volume, sessions, and plan at a glance.' },
+      { src: '/projects/jern-mobile/coach-chat.webp', label: 'Coach', caption: 'Ask the AI Coach about your training. It answers from your logged data.' },
+      { src: '/projects/jern-mobile/coach-change.webp', label: 'Coach suggestion', caption: 'The Coach drafts routine changes, and nothing is applied until you confirm.' },
+      { src: '/projects/jern-mobile/progress.webp', label: 'Progress', caption: 'Bodyweight trend and a body map of which muscles you trained.' },
+      { src: '/projects/jern-mobile/activity.webp', label: 'Activity', caption: 'A seven-day Health snapshot and upcoming workouts.' },
+      { src: '/projects/jern-mobile/routines.webp', label: 'Routines', caption: 'Routines grouped in folders, ready to start or share.' },
+      { src: '/projects/jern-mobile/calendar.webp', label: 'Calendar', caption: 'Planned and logged workouts by month, with day labels.' },
+      { src: '/projects/jern-mobile/history.webp', label: 'History', caption: 'Every completed session, searchable by workout or exercise.' },
     ],
     summary: 'A workout tracker built around how I train and manage my data.',
     overview: 'Jern combines my interests in weightlifting and web development. Spreadsheets gave me control over my workout data but made logging tedious, tracking apps were easier to use, but didn’t give me the flexibility I wanted without paywalls. I built Jern to make logging simple while keeping the tracker tailored to how I train. It now covers the full training loop: plan routines on a calendar, log sets with weight suggestions, follow your progress and Google Health data, and let the AI Coach adjust your plan.',

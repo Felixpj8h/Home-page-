@@ -1,4 +1,5 @@
-import { useEffect, useRef, useState } from 'react'
+import { useCallback, useEffect, useRef, useState } from 'react'
+import type { PointerEvent as ReactPointerEvent } from 'react'
 import { createPortal } from 'react-dom'
 import { projects } from './projects'
 import type { Project } from './projects'
@@ -112,6 +113,184 @@ function ProjectDemoGallery({ project, onExpand }: { project: Project; onExpand:
     </div>
   )
 }
+function PhoneStatusIcons() {
+  return (
+    <span className="phone-icons">
+      <svg viewBox="0 0 18 12"><rect x="0" y="8" width="3" height="4" rx="1" /><rect x="5" y="5.5" width="3" height="6.5" rx="1" /><rect x="10" y="3" width="3" height="9" rx="1" /><rect x="15" y="0" width="3" height="12" rx="1" /></svg>
+      <svg viewBox="0 0 16 12"><path d="M8 2.6c2.3 0 4.4.9 6 2.4l1.3-1.4A10.6 10.6 0 0 0 8 .6C5.2.6 2.6 1.7.7 3.6L2 5c1.6-1.5 3.7-2.4 6-2.4Zm0 4c1.2 0 2.3.5 3.2 1.2l1.3-1.4A6.6 6.6 0 0 0 8 4.6c-1.7 0-3.3.7-4.5 1.8l1.3 1.4C5.7 7.1 6.8 6.6 8 6.6Zm0 2.2c-.7 0-1.3.3-1.8.7L8 11.4l1.8-1.9c-.5-.4-1.1-.7-1.8-.7Z" /></svg>
+      <svg viewBox="0 0 27 13"><rect x="0.5" y="0.5" width="23" height="12" rx="3.5" fill="none" stroke="currentColor" opacity="0.4" /><rect x="2" y="2" width="20" height="9" rx="2" /><path d="M25 4.5v4c.8-.3 1.5-1.1 1.5-2s-.7-1.7-1.5-2Z" opacity="0.4" /></svg>
+    </span>
+  )
+}
+
+const PHONE_SLIDE_TRANSITION = 'transform 360ms cubic-bezier(0.22, 1, 0.36, 1)'
+
+type PhoneGesture = { id: number; x: number; y: number; dx: number; axis: 'x' | 'y' | null; samples: { x: number; t: number }[] }
+
+function ProjectPhoneGallery({ project }: { project: Project }) {
+  const screens = project.phoneScreens ?? []
+  const count = screens.length
+  const trackRef = useRef<HTMLDivElement>(null)
+  const indexRef = useRef(0)
+  const gesture = useRef<PhoneGesture | null>(null)
+  const [index, setIndex] = useState(0)
+  const [dragging, setDragging] = useState(false)
+
+  // Move the track directly so it follows the pointer without waiting on React.
+  const place = useCallback((slide: number, offset = 0, animate = true) => {
+    const track = trackRef.current
+    if (!track) return
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    track.style.transition = animate && !reduceMotion ? PHONE_SLIDE_TRANSITION : 'none'
+    track.style.transform = `translate3d(calc(${slide * -100}% + ${offset}px), 0, 0)`
+  }, [])
+
+  const goTo = useCallback((next: number) => {
+    const target = Math.max(0, Math.min(count - 1, next))
+    indexRef.current = target
+    place(target)
+    setIndex(target)
+  }, [count, place])
+
+  // Trackpads: one horizontal swipe moves one screen, however long its momentum lasts.
+  useEffect(() => {
+    const track = trackRef.current
+    if (!track) return
+    let total = 0
+    let locked = false
+    let quiet: number | undefined
+    const onWheel = (event: WheelEvent) => {
+      if (Math.abs(event.deltaX) <= Math.abs(event.deltaY)) return
+      event.preventDefault()
+      window.clearTimeout(quiet)
+      quiet = window.setTimeout(() => { total = 0; locked = false }, 180)
+      if (locked) return
+      total += event.deltaX
+      if (Math.abs(total) > 30) {
+        locked = true
+        goTo(indexRef.current + (total > 0 ? 1 : -1))
+      }
+    }
+    track.addEventListener('wheel', onWheel, { passive: false })
+    return () => {
+      track.removeEventListener('wheel', onWheel)
+      window.clearTimeout(quiet)
+    }
+  }, [goTo])
+
+  const current = screens[index]
+  if (!current) return null
+
+  const startGesture = (event: ReactPointerEvent<HTMLDivElement>) => {
+    if (gesture.current || (event.pointerType === 'mouse' && event.button !== 0)) return
+    const isMouse = event.pointerType === 'mouse'
+    gesture.current = { id: event.pointerId, x: event.clientX, y: event.clientY, dx: 0, axis: isMouse ? 'x' : null, samples: [{ x: event.clientX, t: event.timeStamp }] }
+    if (isMouse) {
+      event.currentTarget.setPointerCapture(event.pointerId)
+      setDragging(true)
+    }
+  }
+
+  const moveGesture = (event: ReactPointerEvent<HTMLDivElement>) => {
+    const active = gesture.current
+    if (!active || active.id !== event.pointerId) return
+    const dx = event.clientX - active.x
+    const dy = event.clientY - active.y
+    if (!active.axis) {
+      // Let vertical swipes scroll the page; claim horizontal ones.
+      if (Math.abs(dx) < 6 && Math.abs(dy) < 6) return
+      if (Math.abs(dy) >= Math.abs(dx)) {
+        gesture.current = null
+        return
+      }
+      active.axis = 'x'
+      event.currentTarget.setPointerCapture(event.pointerId)
+      setDragging(true)
+    }
+    const pastEdge = (indexRef.current === 0 && dx > 0) || (indexRef.current === count - 1 && dx < 0)
+    active.dx = pastEdge ? dx * 0.3 : dx
+    active.samples.push({ x: event.clientX, t: event.timeStamp })
+    if (active.samples.length > 6) active.samples.shift()
+    place(indexRef.current, active.dx, false)
+  }
+
+  const endGesture = (event: ReactPointerEvent<HTMLDivElement>) => {
+    const active = gesture.current
+    const track = trackRef.current
+    if (!active || active.id !== event.pointerId) return
+    gesture.current = null
+    setDragging(false)
+    if (!track || event.type === 'pointercancel') {
+      goTo(indexRef.current)
+      return
+    }
+    // A quick flick counts even when it travels only a short way.
+    const last = active.samples[active.samples.length - 1]
+    const first = active.samples.find(sample => last.t - sample.t < 100) ?? last
+    const velocity = (last.x - first.x) / Math.max(1, last.t - first.t)
+    const threshold = track.clientWidth * 0.2
+    let next = indexRef.current
+    if (active.dx < -threshold || velocity < -0.3) next += 1
+    else if (active.dx > threshold || velocity > 0.3) next -= 1
+    goTo(next)
+  }
+
+  return (
+    <div className="phone-gallery" role="region" aria-roledescription="carousel" aria-label={`${project.title} on a phone`}>
+      <div className="phone">
+        <div className="phone-body">
+          <div className="phone-screen">
+            <div
+              ref={trackRef}
+              className={`phone-track${dragging ? ' is-dragging' : ''}`}
+              role="group"
+              aria-label="Screens"
+              tabIndex={0}
+              onPointerDown={startGesture}
+              onPointerMove={moveGesture}
+              onPointerUp={endGesture}
+              onPointerCancel={endGesture}
+              onKeyDown={event => {
+                if (event.key === 'ArrowLeft' || event.key === 'ArrowRight') {
+                  event.preventDefault()
+                  goTo(index + (event.key === 'ArrowLeft' ? -1 : 1))
+                }
+              }}
+            >
+              {screens.map((screen, screenIndex) => (
+                <div className="phone-slide" key={screen.src} role="group" aria-roledescription="slide" aria-label={`${screenIndex + 1} of ${screens.length}: ${screen.label}`} aria-hidden={screenIndex !== index}>
+                  <img src={screen.src} alt={`${project.title} ${screen.label} screen`} width={390} height={844} draggable={false} decoding="async" />
+                </div>
+              ))}
+            </div>
+            <div className="phone-status" aria-hidden="true">
+              <span className="phone-time">9:41</span>
+              <span className="phone-island" />
+              <PhoneStatusIcons />
+            </div>
+            <span className="phone-home" aria-hidden="true" />
+          </div>
+        </div>
+      </div>
+      <div className="phone-toolbar">
+        <div>
+          <strong aria-live="polite" aria-atomic="true">{current.label}</strong>
+          <div className="phone-dots">
+            {screens.map((screen, screenIndex) => (
+              <button type="button" key={screen.src} aria-label={`Show ${screen.label}`} aria-current={screenIndex === index ? 'true' : undefined} onClick={() => goTo(screenIndex)}><span /></button>
+            ))}
+          </div>
+        </div>
+        <div className="project-demo-arrows">
+          <button type="button" aria-label="Previous screen" disabled={index === 0} onClick={() => goTo(index - 1)}><span aria-hidden="true">←</span></button>
+          <button type="button" aria-label="Next screen" disabled={index === screens.length - 1} onClick={() => goTo(index + 1)}><span aria-hidden="true">→</span></button>
+        </div>
+      </div>
+      <p className="gallery-caption">{current.caption}</p>
+    </div>
+  )
+}
+
 function ProjectDetails({ project, number, onExpand }: { project: Project; number: string; onExpand: OpenMedia }) {
   return (
     <div className={`project-details${project.workflow || project.features?.length ? ' project-details-explained' : ''}`} id={`${project.id}-details`} role="region" aria-labelledby={`${project.id}-title`}>
@@ -166,7 +345,7 @@ function ProjectDetails({ project, number, onExpand }: { project: Project; numbe
         )}
       </div>
       <div className="project-detail-gallery">
-        {project.detailDemos?.length ? <ProjectDemoGallery project={project} onExpand={onExpand} /> : project.detailImages?.length
+        {project.phoneScreens?.length ? <ProjectPhoneGallery project={project} /> : project.detailDemos?.length ? <ProjectDemoGallery project={project} onExpand={onExpand} /> : project.detailImages?.length
           ? project.detailImages.map((image, index) => (
             <div className="project-preview project-preview-detail project-preview-detail-image" key={image}>
               <button type="button" className="project-image-button" aria-label={`Expand ${project.title} detail image ${index + 1}`} onClick={(event) => onExpand(image, `${project.title} detail image ${index + 1}`, event.currentTarget)}>
