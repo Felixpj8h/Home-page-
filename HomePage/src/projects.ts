@@ -18,6 +18,8 @@ export type Project = {
   detailDemos?: { src: string; label: string; caption: string }[]
   detailCaption?: string
   languages: { name: string; percent: number; color: string }[]
+  // Frameworks, libraries, and services. Languages are already in `languages`.
+  stack?: { group: string; items: string[] }[]
   liveUrl?: string
   codeUrl?: string
   demoUrl?: string
@@ -39,13 +41,16 @@ export const projects: Project[] = [
       { src: coachDemo, label: 'Coach & calendar', caption: 'Ask questions about your training, review suggested changes, and plan upcoming workouts.' },
     ],
     summary: 'A workout tracker built around how I train and manage my data.',
-    overview: 'Jern combines my interests in weightlifting and web development. Spreadsheets gave me control over my workout data but made logging tedious, tracking apps were easier to use, but didn’t give me the flexibility I wanted without paywalls. I built Jern to make logging simple while keeping the tracker tailored to how I train.',
+    overview: 'Jern combines my interests in weightlifting and web development. Spreadsheets gave me control over my workout data but made logging tedious, tracking apps were easier to use, but didn’t give me the flexibility I wanted without paywalls. I built Jern to make logging simple while keeping the tracker tailored to how I train. It now covers the full training loop: plan routines on a calendar, log sets with weight suggestions, follow your progress and Google Health data, and let the AI Coach adjust your plan.',
     features: [
-      'Log workouts and review recent sessions.',
-      'Track bodyweight and weekly activity over time.',
-      'Compare training volume and sets by muscle group.',
-      'View routines, upcoming workouts, and workout history.',
-      'Ask the Coach questions about your training data.',
+      'Log sets with weight, reps, and RPE, plus warm-ups, supersets, drop sets, and a rest timer.',
+      'Get weight suggestions, PRs, and estimated 1RM for every exercise.',
+      'Organize routines in folders and share them as links.',
+      'Plan your week on a drag-and-drop calendar.',
+      'See volume and sets per muscle on a body map.',
+      'Track bodyweight toward a goal, plus steps, sleep, and HRV from Google Health.',
+      'Ask the AI Coach about your training and approve the changes it suggests.',
+      'Install it on your phone like a native app.',
     ],
     languages: [
       { name: 'TypeScript', percent: 42.9, color: '#4b80c8' },
@@ -55,6 +60,13 @@ export const projects: Project[] = [
       { name: 'HTML', percent: 0.3, color: '#e35d3e' },
       { name: 'Dockerfile', percent: 0.3, color: '#386b7a' },
       { name: 'Mako', percent: 0.1, color: '#a08a7d' },
+    ],
+    stack: [
+      { group: 'Frontend', items: ['React', 'Vite', 'PWA'] },
+      { group: 'Backend', items: ['FastAPI', 'SQLAlchemy', 'Alembic', 'SQLite'] },
+      { group: 'AI & auth', items: ['Gemini API', 'Google OAuth'] },
+      { group: 'Deploy', items: ['Docker', 'Nginx', 'Railway'] },
+      { group: 'Testing', items: ['Vitest', 'Playwright', 'pytest'] },
     ],
     featured: true,
   },
@@ -81,6 +93,12 @@ export const projects: Project[] = [
       { name: 'CSS', percent: 2.5, color: '#713fa3' },
       { name: 'JavaScript', percent: 0.3, color: '#e2c64f' },
     ],
+    stack: [
+      { group: 'Frontend', items: ['React', 'Tailwind CSS', 'D3.js'] },
+      { group: 'Backend', items: ['FastAPI', 'PyMuPDF'] },
+      { group: 'AI', items: ['Gemini API'] },
+      { group: 'Testing', items: ['pytest'] },
+    ],
     featured: true,
   },
   {
@@ -94,6 +112,11 @@ export const projects: Project[] = [
       { name: 'Python', percent: 31.8, color: '#4a78a8' },
       { name: 'CSS', percent: 1.8, color: '#713fa3' },
       { name: 'HTML', percent: 0.7, color: '#e35d3e' },
+    ],
+    stack: [
+      { group: 'Frontend', items: ['React', 'Vite'] },
+      { group: 'Backend', items: ['FastAPI'] },
+      { group: 'AI & auth', items: ['Gemini API', 'Google OAuth'] },
     ],
     summary: '',
     overview: 'Dagens tall turns the numbers and highlights from a workday into a closing report I can review and share with my team.',

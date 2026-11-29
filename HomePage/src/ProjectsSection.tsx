@@ -49,6 +49,26 @@ function ProjectLanguages({ project }: { project: Project }) {
   )
 }
 
+function ProjectStack({ project }: { project: Project }) {
+  if (!project.stack?.length) return null
+
+  return (
+    <div className="project-stack">
+      <h4>Tech stack</h4>
+      <dl>
+        {project.stack.map((group) => (
+          <div key={group.group} className="stack-row">
+            <dt>{group.group}</dt>
+            <dd>
+              <ul>{group.items.map((item) => <li key={item}>{item}</li>)}</ul>
+            </dd>
+          </div>
+        ))}
+      </dl>
+    </div>
+  )
+}
+
 function ProjectDemoGallery({ project, onExpand }: { project: Project; onExpand: OpenMedia }) {
   const [index, setIndex] = useState(0)
   const [loading, setLoading] = useState(true)
@@ -256,7 +276,7 @@ export default function ProjectsSection() {
                   <ProjectPreview project={project} number={number} onExpand={openMedia} />
                   <div className="project-copy">
                     <h3 id={`${project.id}-title`}>{project.id === 'Jern' ? <JernLogo /> : project.title}</h3>
-                    <p>{project.summary}</p>
+                    {project.summary && <p>{project.summary}</p>}
                     <div className="project-actions">
                       <button
                       type="button"
@@ -272,6 +292,7 @@ export default function ProjectsSection() {
                       {project.liveUrl && <a className="project-toggle" href={project.liveUrl} target="_blank" rel="noopener noreferrer">Live project <span aria-hidden="true">↗</span></a>}
                     </div>
                     <ProjectLanguages project={project} />
+                    <ProjectStack project={project} />
                   </div>
                 </div>
                 <div hidden={!isOpen}>

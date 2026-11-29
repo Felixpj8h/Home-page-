@@ -85,6 +85,16 @@ button, a { -webkit-tap-highlight-color: transparent; }
 .language-list li { display: inline-flex; align-items: center; gap: 7px; color: rgba(244, 244, 241, 0.88); font: 500 0.75rem/1.4 'DM Sans', sans-serif; white-space: nowrap; }
 .language-dot { width: 9px; height: 9px; flex: none; border-radius: 50%; }
 .language-list small { color: rgba(225, 226, 230, 0.54); font: inherit; }
+.project-stack { max-width: 460px; margin-top: 30px; }
+.project-stack h4 { margin: 0 0 6px; color: #c18555; font: 500 0.64rem/1 'DM Sans', sans-serif; letter-spacing: 0.17em; text-transform: uppercase; }
+.project-stack dl { margin: 0; }
+.stack-row { display: grid; grid-template-columns: 78px minmax(0, 1fr); gap: 14px; align-items: baseline; padding: 9px 0; border-bottom: 1px solid rgba(255, 255, 255, 0.07); }
+.stack-row:last-child { border-bottom: 0; }
+.stack-row dt { color: rgba(225, 226, 230, 0.46); font: 500 0.62rem/1 'DM Sans', sans-serif; letter-spacing: 0.12em; text-transform: uppercase; white-space: nowrap; }
+.stack-row dd { margin: 0; }
+.stack-row ul { display: flex; flex-wrap: wrap; gap: 6px; margin: 0; padding: 0; list-style: none; }
+.stack-row li { padding: 5px 10px; border: 1px solid rgba(255, 255, 255, 0.12); border-radius: 999px; color: rgba(244, 244, 241, 0.86); background: rgba(255, 255, 255, 0.03); font: 500 0.72rem/1.2 'DM Sans', sans-serif; white-space: nowrap; transition: border-color 180ms ease, color 180ms ease; }
+.stack-row li:hover { border-color: rgba(214, 141, 81, 0.55); color: #f3f0ea; }
 .project-compact .project-main { grid-template-columns: minmax(160px, 0.28fr) minmax(0, 1fr); gap: clamp(30px, 5vw, 80px); padding: 70px 0; }
 .project-compact .project-preview { aspect-ratio: 1.7; }
 .project-compact .preview-title { font-size: clamp(1.3rem, 2.3vw, 2.4rem); }
@@ -94,6 +104,7 @@ button, a { -webkit-tap-highlight-color: transparent; }
 .project-compact .project-copy h3 { margin: 0; font-size: clamp(2rem, 3vw, 3.2rem); }
 .project-compact .project-actions { grid-column: 1 / -1; margin-top: 22px; }
 .project-compact .project-languages { grid-column: 1 / -1; margin-top: 22px; }
+.project-compact .project-stack { grid-column: 1 / -1; margin-top: 24px; }
 .project-details { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 0.8fr); gap: clamp(40px, 6vw, 110px); padding: 14px 0 clamp(54px, 6vw, 92px); scroll-margin-top: 32px; animation: details-enter 260ms ease both; }
 .project-details-content { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 35px 50px; align-content: start; }
 .project-details-single-copy { grid-template-columns: 1fr; }
@@ -173,9 +184,13 @@ button, a { -webkit-tap-highlight-color: transparent; }
   .about-inner { padding: 100px 24px 130px; }
   .about-more { gap: 36px; }
   .projects-intro-row { align-items: start; flex-direction: column; gap: 24px; }
-  .project-main, .project-featured:nth-child(even) .project-main { grid-template-columns: 1fr; gap: 30px; padding: 60px 0; }
+  .project-main, .project-featured:nth-child(even) .project-main { grid-template-columns: 1fr; gap: 0; padding: 60px 0; }
   .project-featured:nth-child(even) .project-main .project-preview, .project-featured:nth-child(even) .project-main .project-copy { order: initial; }
   .project-copy h3 { margin-top: 16px; }
+  /* Stacked cards: unwrap the copy so the title can sit above the image. */
+  .project-featured .project-copy { display: contents; }
+  .project-featured .project-copy h3 { order: -1; margin: 0 0 24px; }
+  .project-featured .project-copy > p { margin-top: 24px; }
   .project-details { grid-template-columns: 1fr; gap: 32px; }
   .project-preview-detail { max-width: 620px; }
   .project-compact .project-main { grid-template-columns: minmax(140px, 0.5fr) 1fr; padding: 60px 0; }
@@ -198,7 +213,10 @@ button, a { -webkit-tap-highlight-color: transparent; }
   .about-more { grid-template-columns: 1fr; gap: 32px; margin-top: 48px; }
   .projects-intro { margin-bottom: 60px; }
   .projects-intro h2 { font-size: clamp(3.2rem, 13vw, 4.5rem); }
-  .project-main, .project-featured:nth-child(even) .project-main, .project-compact .project-main { grid-template-columns: 1fr; gap: 24px; padding: 50px 0; }
+  .project-main, .project-featured:nth-child(even) .project-main, .project-compact .project-main { grid-template-columns: 1fr; gap: 0; padding: 50px 0; }
+  .project-compact .project-copy { display: contents; }
+  .project-featured .project-copy h3, .project-compact .project-copy h3 { order: -1; margin: 0 0 20px; }
+  .project-compact .project-actions { margin-top: 20px; }
   .project-preview, .project-compact .project-preview { aspect-ratio: 1.45; }
   .project-compact .preview-title { font-size: clamp(2rem, 8vw, 3.8rem); }
   .project-copy h3 { font-size: clamp(2.5rem, 12vw, 4.2rem); }
