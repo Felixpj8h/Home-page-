@@ -16,7 +16,7 @@ const experience: TimelineEntry[] = [
 const skills = [
   { group: 'Programming', items: ['Java', 'Python', 'C', 'JavaScript', 'TypeScript'] },
   { group: 'Web & data', items: ['React', 'HTML', 'CSS', 'Vite', 'FastAPI', 'REST APIs', 'SQLite', 'Google OAuth', 'PDF processing'] },
-  { group: 'AI', items: ['AI integration', 'Gemini API', 'TypeSafe AI'] },
+  { group: 'AI', items: ['AI integration', 'Gemini API', 'Deepseek API', 'TypeSafe AI'] },
   { group: 'Testing & deploy', items: ['pytest', 'Vitest', 'Playwright', 'Docker'] },
   { group: 'Tools', items: ['Adobe', 'Office', 'Blender'] },
 ]
