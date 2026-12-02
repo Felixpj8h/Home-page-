@@ -51,6 +51,10 @@ button, a { -webkit-tap-highlight-color: transparent; }
 .about-timeline h4 { margin: 0; color: #f3f0ea; font: 500 0.98rem/1.45 'Manrope', sans-serif; }
 .about-timeline h4 span { color: rgba(225, 226, 230, 0.6); font-weight: 400; }
 .about-timeline p { margin: 4px 0 0; color: rgba(225, 226, 230, 0.62); font: 300 0.9rem/1.6 'Manrope', sans-serif; }
+.about-now { display: grid; grid-template-columns: 112px minmax(0, 1fr) auto; gap: 18px clamp(18px, 3vw, 40px); align-items: baseline; margin-top: clamp(44px, 5vw, 64px); padding: 20px 0; border-top: 1px solid rgba(255, 255, 255, 0.16); border-bottom: 1px solid rgba(255, 255, 255, 0.16); }
+.about-now h3 { margin: 0; color: #d68d51; font: 500 0.72rem/1.4 'DM Sans', sans-serif; letter-spacing: 0.17em; text-transform: uppercase; }
+.about-now p { max-width: 640px; margin: 0; color: #f3f0ea; font: 300 1rem/1.6 'Manrope', sans-serif; }
+.about-now time { color: rgba(225, 226, 230, 0.46); font: 500 0.72rem/1.5 'DM Sans', sans-serif; letter-spacing: 0.04em; white-space: nowrap; }
 .about-skills { margin: 0; }
 .about-skills .stack-row { grid-template-columns: 104px minmax(0, 1fr); padding: 11px 0; border-top: 1px solid rgba(255, 255, 255, 0.12); border-bottom: 0; }
 .about-skills .stack-row dt { white-space: normal; line-height: 1.5; }
@@ -293,6 +297,7 @@ button, a { -webkit-tap-highlight-color: transparent; }
   .about-more { grid-template-columns: 1fr; gap: 32px; margin-top: 48px; }
   .about-cv { margin-top: 48px; }
   .about-timeline li { grid-template-columns: 1fr; gap: 4px; }
+  .about-now { grid-template-columns: 1fr; gap: 8px; }
   .contact-inner { padding: 60px 24px 28px; }
   .projects-intro { margin-bottom: 60px; }
   .projects-intro h2 { font-size: clamp(3.2rem, 13vw, 4.5rem); }

@@ -52,6 +52,12 @@ export default function AboutSection() {
           <p className="about-lead">Hi, I’m Felix. I study informatics at the University of Bergen and work part-time at Elkjøp, where I built the reporting tool my colleagues use every day. Most of what I build starts with a problem I have myself.</p>
           <a className="work-link" href="/Felix-Johannessen-CV.pdf" target="_blank" rel="noopener noreferrer">Download my CV (PDF, Norwegian) <span aria-hidden="true">↗</span></a>
 
+          <div className="about-now">
+            <h3>Currently</h3>
+            <p>Learning C# and .NET to build my next project, which is in the prototyping phase. Focusing on ASP.NET Core and Entity Framework.</p>
+            <time dateTime="2026-12">Updated Dec 2026</time>
+          </div>
+
           <div className="about-cv">
             <div>
               <div className="about-block">
