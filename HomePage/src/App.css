@@ -213,6 +213,7 @@ button, a { -webkit-tap-highlight-color: transparent; }
 .theme-fan-phone.is-light .phone-home { background: rgba(29, 18, 25, 0.72); }
 .theme-fan-label { position: absolute; bottom: calc(100% + 14px); left: 50%; padding: 8px 14px; border: 1px solid rgba(255, 255, 255, 0.16); border-radius: 999px; color: #f3f0ea; background: rgba(8, 11, 17, 0.88); box-shadow: 0 10px 30px -12px rgba(0, 0, 0, 0.7); font: 500 0.78rem/1 'DM Sans', sans-serif; letter-spacing: 0.02em; white-space: nowrap; opacity: 0; pointer-events: none; transform: translate(-50%, 6px); transition: opacity 200ms ease, transform 320ms cubic-bezier(0.22, 1, 0.36, 1); }
 .theme-fan-phone.is-active .theme-fan-label { opacity: 1; transform: translate(-50%, 0); }
+.theme-fan-label-theme { color: rgba(243, 240, 234, 0.6); }
 .project-details-explained { grid-template-columns: minmax(0, 1fr) minmax(0, 0.9fr); align-items: start; gap: clamp(48px, 7vw, 120px); }
 .project-details-explained .project-details-content { display: block; }
 .project-overview p { max-width: 57ch; color: rgba(244, 244, 241, 0.82); font-size: 1.04rem; line-height: 1.65; }

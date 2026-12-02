@@ -8,8 +8,9 @@ import JernLogo from './JernLogo'
 type OpenMedia = (src: string, alt: string, trigger: HTMLButtonElement, kind?: 'image' | 'video', demos?: Project['detailDemos'], title?: string) => void
 type ExpandedMedia = { src: string; alt: string; trigger: HTMLButtonElement; kind: 'image' | 'video'; demos?: Project['detailDemos']; title?: string }
 
-// Phones side by side, one per app theme. Hovering, keyboard focus, or a tap
-// slides a phone up out of the row and shows its theme name.
+// Phones side by side, each showing a different screen in a different app theme.
+// Hovering, keyboard focus, or a tap slides a phone up out of the row and shows
+// its screen and theme name.
 function ProjectThemeFan({ project }: { project: Project }) {
   const themes = project.themeScreens ?? []
   const [hovered, setHovered] = useState<number | null>(null)
@@ -33,7 +34,7 @@ function ProjectThemeFan({ project }: { project: Project }) {
             key={theme.src}
             className={`theme-fan-phone${position}${theme.light ? ' is-light' : ''}`}
             style={{ '--i': index, '--screen': theme.background } as CSSProperties}
-            aria-label={`${project.title} dashboard in the ${theme.name} theme`}
+            aria-label={`${project.title} ${theme.screen} screen in the ${theme.name} theme`}
             aria-pressed={selected === index}
             onPointerEnter={(event) => { if (event.pointerType === 'mouse') setHovered(index) }}
             onFocus={(event) => { if (event.currentTarget.matches(':focus-visible')) setFocused(index) }}
@@ -41,7 +42,7 @@ function ProjectThemeFan({ project }: { project: Project }) {
             onClick={() => setSelected((current) => (current === index ? null : index))}
           >
             <span className="theme-fan-visual">
-              <span className="theme-fan-label" aria-hidden="true">{theme.name}</span>
+              <span className="theme-fan-label" aria-hidden="true">{theme.screen}<span className="theme-fan-label-theme"> · {theme.name}</span></span>
               <span className="phone">
                 <span className="phone-body">
                   <span className="phone-screen">
