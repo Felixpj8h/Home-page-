@@ -15,6 +15,9 @@ export type Project = {
   detailDemos?: { src: string; label: string; caption: string }[]
   // Mobile screenshots (390 × 844 at 2x) shown in a swipeable phone frame.
   phoneScreens?: { src: string; label: string; caption: string }[]
+  // The same screen in several app themes, fanned out as phones in place of `previewImage`.
+  // `background` is the theme's page color, shown while the screenshot loads.
+  themeScreens?: { src: string; name: string; background: string; light?: boolean }[]
   detailCaption?: string
   // Short state label shown on the card. Details about real use go in `overview`.
   status?: { text: string; kind: 'in-use' | 'in-progress' }
@@ -35,6 +38,12 @@ export const projects: Project[] = [
     codeUrl: 'https://github.com/Felixpj8h/W-Tracker',
     demoUrl: 'https://workout.felixjohannessen.no/demo',
     previewImage: '/projects/w-tracker-dashboard.png',
+    themeScreens: [
+      { src: '/projects/jern-themes/default.webp', name: 'Default', background: '#111a14' },
+      { src: '/projects/jern-themes/midnight-blue.webp', name: 'Midnight Blue', background: '#111722' },
+      { src: '/projects/jern-themes/blackberry.webp', name: 'Blackberry', background: '#18141e' },
+      { src: '/projects/jern-themes/pastel-pink.webp', name: 'Pastel Pink', background: '#fff0f5', light: true },
+    ],
     phoneScreens: [
       { src: '/projects/jern-mobile/dashboard.webp', label: 'Dashboard', caption: 'This week’s bodyweight, volume, sessions, and plan at a glance.' },
       { src: '/projects/jern-mobile/active-workout.webp', label: 'Active workout', caption: 'Log sets as you train. After you hit every rep target, Jern suggests raising the weight.' },
