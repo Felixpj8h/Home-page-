@@ -29,27 +29,6 @@ function ProjectPreview({ project, number, onExpand, detail = false }: { project
   )
 }
 
-function ProjectLanguages({ project }: { project: Project }) {
-  return (
-    <div className="project-languages">
-      <h4>Languages</h4>
-      <div className="language-bar" role="img" aria-label={project.languages.map((language) => `${language.name} ${language.percent}%`).join(', ')}>
-        {project.languages.map((language) => (
-          <span key={language.name} style={{ width: `${language.percent}%`, backgroundColor: language.color }} />
-        ))}
-      </div>
-      <ul className="language-list">
-        {project.languages.map((language) => (
-          <li key={language.name}>
-            <span className="language-dot" style={{ backgroundColor: language.color }} aria-hidden="true" />
-            <span>{language.name} <small>{language.percent}%</small></span>
-          </li>
-        ))}
-      </ul>
-    </div>
-  )
-}
-
 function ProjectStack({ project }: { project: Project }) {
   if (!project.stack?.length) return null
 
@@ -456,6 +435,7 @@ export default function ProjectsSection() {
                   <div className="project-copy">
                     <h3 id={`${project.id}-title`}>{project.id === 'Jern' ? <JernLogo /> : project.title}</h3>
                     {project.summary && <p>{project.summary}</p>}
+                    {project.status && <p className={`project-status project-status-${project.status.kind}`}><span className="status-dot" aria-hidden="true" />{project.status.text}</p>}
                     <div className="project-actions">
                       <button
                       type="button"
@@ -470,7 +450,6 @@ export default function ProjectsSection() {
                       {project.demoUrl && <a className="project-toggle" href={project.demoUrl} target="_blank" rel="noopener noreferrer" aria-label="Try the live demo">Live demo<span aria-hidden="true">↗</span></a>}
                       {project.liveUrl && <a className="project-toggle" href={project.liveUrl} target="_blank" rel="noopener noreferrer">Live project <span aria-hidden="true">↗</span></a>}
                     </div>
-                    <ProjectLanguages project={project} />
                     <ProjectStack project={project} />
                   </div>
                 </div>

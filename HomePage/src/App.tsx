@@ -3,6 +3,7 @@ import SolarSystemScene from './SolarSystemScene'
 import type { FocusTarget } from './SolarSystemScene'
 import ProjectsSection from './ProjectsSection'
 import AboutSection from './AboutSection'
+import ContactSection from './ContactSection'
 import './App.css'
 
 function App() {
@@ -52,13 +53,13 @@ function App() {
           <a className="active" href="#home" onClick={() => setMenuOpen(false)}>Home</a>
           <a href="#projects" onClick={() => { setMenuOpen(false); clearFocus() }}>Projects</a>
           <a href="#about" onClick={() => { setMenuOpen(false); clearFocus() }}>About</a>
-          <a href="https://www.linkedin.com/in/felix-johannessen-83bb85258/" onClick={() => setMenuOpen(false)}>Contact</a>
+          <a href="#contact" onClick={() => { setMenuOpen(false); clearFocus() }}>Contact</a>
         </nav>
       </header>
 
       <div className="hero-copy">
         <h1>Felix<br />Johannessen</h1>
-        <p className="About">Hi, I’m Felix, a third year computer science student at the University of Bergen. I enjoy building things and solving problems.</p>
+        <p className="About">Third-year computer science student at the University of Bergen, building full-stack web apps with React, TypeScript, and Python. Two of my projects are now in regular use by friends and colleagues.</p>
         <a className="work-link" href="#projects" onClick={clearFocus}>Explore my projects <span aria-hidden="true">↗</span></a>
       </div>
 
@@ -73,6 +74,7 @@ function App() {
     </section>
     <ProjectsSection />
     <AboutSection />
+    <ContactSection />
     </main>
   )
 }
