@@ -15,7 +15,7 @@ export type Project = {
   detailDemos?: { src: string; label: string; caption: string }[]
   // Mobile screenshots (390 × 844 at 2x) shown in a swipeable phone frame.
   phoneScreens?: { src: string; label: string; caption: string }[]
-|  // A different screen in each app theme, fanned out as phones in place of `previewImage`.
+  // A different screen in each app theme, fanned out as phones in place of `previewImage`.
   // `screen` names the page shown and `name` names the theme.
   // `background` is the theme's page color, shown while the screenshot loads.
   themeScreens?: { src: string; screen: string; name: string; background: string; light?: boolean }[]
