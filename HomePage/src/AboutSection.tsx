@@ -2,7 +2,7 @@ type TimelineEntry = { period: string; title: string; place: string; description
 
 const education: TimelineEntry[] = [
   { period: '2024 – 2027', title: 'Bachelor in Informatics', place: 'University of Bergen', description: 'Computer technology track (datateknologi). Expected to finish in summer 2027.' },
-  { period: '2020 – 2023', title: 'Upper secondary school', place: 'Bergen Private Gymnas', description: 'General studies (studiespesialisering).' },
+  { period: '2020 – 2023', title: 'High school', place: 'Bergen Private Gymnas', description: 'General studies (studiespesialisering).' },
 ]
 
 const experience: TimelineEntry[] = [

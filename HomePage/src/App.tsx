@@ -59,7 +59,7 @@ function App() {
 
       <div className="hero-copy">
         <h1>Felix<br />Johannessen</h1>
-        <p className="About">Third-year computer science student at the University of Bergen, building full-stack web apps with React, TypeScript, and Python. Two of my projects are now in regular use by friends and colleagues.</p>
+        <p className="About">Third-year computer science student at the University of Bergen, building full-stack web apps with React, TypeScript, and Python. Two of my projects are now in regular use by friends and colleagues. Open to software development internships and junior developer roles.</p>
         <a className="work-link" href="#projects" onClick={clearFocus}>Explore my projects <span aria-hidden="true">↗</span></a>
       </div>
 
