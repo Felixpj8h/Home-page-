@@ -58,7 +58,7 @@ export const projects: Project[] = [
     ],
     summary: 'A workout tracker built around how I train and manage my data.',
     status: { text: 'In use', kind: 'in-use' },
-    overview: 'Jern combines my interests in weightlifting and web development. Spreadsheets gave me control over my workout data but made logging tedious, tracking apps were easier to use, but didn’t give me the flexibility I wanted without paywalls. I built Jern to make logging simple while keeping the tracker tailored to how I train. It now covers the full training loop: plan routines on a calendar, log sets with progressive weight suggestions, follow your progress and Google Health data from your fitbit, and let the AI Coach adjust your plan. It has since become the go-to workout tracker for some of my friends.',
+    overview: 'Jern combines my interests in weightlifting and web development. Spreadsheets gave me control over my workout data but made logging tedious, tracking apps were easier to use, but didn’t give me the flexibility I wanted without paywalls. I built Jern to make logging simple while keeping the tracker tailored to how I train. It now covers the full training loop: plan routines on a calendar, log sets with progressive weight suggestions, follow your progress and Google Health data from your fitbit, and let the AI Coach adjust your plan. It has since become the go-to workout tracker my friends.',
     features: [
       'Log sets with weight, reps, and RPE, plus warm-ups, supersets, drop sets, and a rest timer.',
       'Get weight suggestions, PRs, and estimated 1RM for every exercise.',
