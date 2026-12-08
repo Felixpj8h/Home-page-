@@ -329,14 +329,18 @@ function ProjectPhoneGallery({ project }: { project: Project }) {
 
 function ProjectDetails({ project, number, onExpand }: { project: Project; number: string; onExpand: OpenMedia }) {
   return (
-    <div className={`project-details${project.workflow || project.features?.length ? ' project-details-explained' : ''}`} id={`${project.id}-details`} role="region" aria-labelledby={`${project.id}-title`}>
-      <div className={`project-details-content${!project.workflow && !project.role && !project.highlights?.length ? ' project-details-single-copy' : ''}`}>
-        {project.workflow || project.features?.length ? (
+    <div className={`project-details${project.approach || project.workflow || project.features?.length ? ' project-details-explained' : ''}`} id={`${project.id}-details`} role="region" aria-labelledby={`${project.id}-title`}>
+      <div className={`project-details-content${!project.approach && !project.workflow && !project.role && !project.highlights?.length ? ' project-details-single-copy' : ''}`}>
+        {project.approach || project.workflow || project.features?.length ? (
           <>
             <div className="detail-block project-overview">
               <h4>Project overview</h4>
               <p>{project.overview}</p>
             </div>
+            {project.approach && <div className="project-approach">
+              <h4>How it started</h4>
+              <p>{project.approach}</p>
+            </div>}
             {project.workflow && <div className="project-workflow">
               <h4>How it works</h4>
               <ol>
@@ -476,7 +480,7 @@ export default function ProjectsSection() {
       <div className="projects-inner">
         <div className="projects-intro">
           <div className="projects-intro-row">
-            <h2 id="projects-heading">Projects<span>.</span></h2>
+            <h2 id="projects-heading">Projects</h2>
           </div>
         </div>
 
@@ -501,7 +505,7 @@ export default function ProjectsSection() {
                       aria-controls={`${project.id}-details`}
                       onClick={() => setOpenProject(isOpen ? null : project.id)}
                     >
-                      {isOpen ? 'Close details' : 'View details'} <span aria-hidden="true">{isOpen ? '−' : '↗'}</span>
+                      {isOpen ? 'Close details' : 'View details'} <span aria-hidden="true">{isOpen ? '−' : '+'}</span>
                       </button>
                       {project.codeUrl && <a className="project-toggle" href={project.codeUrl} target="_blank" rel="noopener noreferrer" aria-label={`View ${project.title} code on GitHub`}>View code <span aria-hidden="true">↗</span></a>}
                       {project.demoUrl && <a className="project-toggle" href={project.demoUrl} target="_blank" rel="noopener noreferrer" aria-label="Try the live demo">Live demo<span aria-hidden="true">↗</span></a>}

@@ -15,8 +15,8 @@ const experience: TimelineEntry[] = [
 
 const skills = [
   { group: 'Programming', items: ['Java', 'Python', 'C', 'JavaScript', 'TypeScript'] },
-  { group: 'Web & data', items: ['React', 'HTML', 'CSS', 'Vite', 'FastAPI', 'REST APIs', 'SQLite', 'Google OAuth', 'OpenID Connect (OIDC)', 'PDF processing'] },
-  { group: 'AI', items: ['AI integration', 'Gemini API', 'Deepseek API', 'TypeSafe AI'] },
+  { group: 'Web & data', items: ['React', 'HTML', 'CSS', 'Vite', 'FastAPI', 'REST APIs', 'SQLite', 'Google OAuth', 'OpenID Connect (OIDC)'] },
+  { group: 'AI', items: ['Gemini API', 'DeepSeek API', 'Jev (TypeSafe API)'] },
   { group: 'Testing & deploy', items: ['pytest', 'Vitest', 'Playwright', 'Docker'] },
   { group: 'Tools', items: ['Adobe', 'Office', 'Blender'] },
 ]
@@ -48,8 +48,8 @@ export default function AboutSection() {
     <section className="about-section" id="about" aria-labelledby="about-heading">
       <div className="about-inner">
         <div className="about-content">
-          <h2 id="about-heading">A bit about me<span>.</span></h2>
-          <p className="about-lead">Hi, I’m Felix. I study informatics at the University of Bergen and work part-time at Elkjøp, where I built the reporting tool my colleagues use every day. Most of what I build starts with a problem I have myself.</p>
+          <h2 id="about-heading">A bit about me</h2>
+          <p className="about-lead">Hi, I'm Felix. I study informatics at the University of Bergen and work part-time at Elkjøp.</p>
           <a className="work-link" href="/Felix-Johannessen-CV.pdf" target="_blank" rel="noopener noreferrer">Download my CV (PDF, Norwegian) <span aria-hidden="true">↗</span></a>
 
           <div className="about-now">
@@ -100,7 +100,7 @@ export default function AboutSection() {
           <div className="about-more">
             <div>
               <h3>Why programming?</h3>
-              <p>I like being able to take an idea and build it myself. There’s a lot to figure out along the way, but that’s part of what I enjoy about it.</p>
+              <p>I started programming to learn how computers work under the hood and along the way my interest in it kept growing.</p>
             </div>
             <div>
               <h3>Other interests</h3>

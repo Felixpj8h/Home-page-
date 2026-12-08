@@ -10,7 +10,7 @@ export default function ContactSection() {
   return (
     <footer className="contact-section" id="contact" aria-labelledby="contact-heading">
       <div className="contact-inner">
-        <h2 id="contact-heading">Contacts<span>.</span></h2>
+        <h2 id="contact-heading">Contact</h2>
         <p className="contact-intro">Want to talk about a role or one of my projects? Email is the quickest way to reach me.</p>
         <a className="contact-email" href={`mailto:${EMAIL}`}>{EMAIL}</a>
         <ul className="contact-links">
