@@ -1,12 +1,36 @@
-import { useEffect, useState } from 'react'
-import SolarSystemScene from './SolarSystemScene'
+import { Component, Suspense, lazy, useEffect, useState, useSyncExternalStore } from 'react'
+import type { ReactNode } from 'react'
 import type { FocusTarget } from './SolarSystemScene'
 import ProjectsSection from './ProjectsSection'
 import AboutSection from './AboutSection'
 import ContactSection from './ContactSection'
 import './App.css'
 
+// three.js makes up most of the JavaScript, so it loads in its own chunk after the page content is up.
+const SolarSystemScene = lazy(() => import('./SolarSystemScene'))
+
+// If the scene fails (for example when WebGL is unavailable), drop it and keep the rest of the page.
+class SceneBoundary extends Component<{ children: ReactNode }, { failed: boolean }> {
+  state = { failed: false }
+
+  static getDerivedStateFromError() {
+    return { failed: true }
+  }
+
+  render() {
+    return this.state.failed ? null : this.props.children
+  }
+}
+
+const subscribeToNothing = () => () => {}
+
+// False while rendering the pre-rendered HTML and hydrating it, true in the browser afterwards.
+function useIsClient() {
+  return useSyncExternalStore(subscribeToNothing, () => true, () => false)
+}
+
 function App() {
+  const isClient = useIsClient()
   const [paused, setPaused] = useState(false)
   const [labels, setLabels] = useState(false)
   const [menuOpen, setMenuOpen] = useState(false)
@@ -41,9 +65,16 @@ function App() {
   }, [])
 
   return (
-    <main className="site">
+    <div className="site">
+    <main>
     <section className="experience" id="home" aria-label="Introduction">
-      <SolarSystemScene paused={paused} labels={labels} focus={focus} returningHome={returningHome} onFocus={focusPlanet} onExitFocus={clearFocus} onReturnComplete={() => setReturningHome(false)} />
+      {isClient && (
+        <SceneBoundary>
+          <Suspense fallback={null}>
+            <SolarSystemScene paused={paused} labels={labels} focus={focus} returningHome={returningHome} onFocus={focusPlanet} onExitFocus={clearFocus} onReturnComplete={() => setReturningHome(false)} />
+          </Suspense>
+        </SceneBoundary>
+      )}
       <div className="cosmic-haze" />
 
       <header className="topbar">
@@ -58,7 +89,8 @@ function App() {
       </header>
 
       <div className="hero-copy">
-        <h1>Felix<br />Johannessen</h1>
+        {/* The space keeps the name as "Felix Johannessen" in the page text; it is not rendered at the line start. */}
+        <h1>Felix<br />{' '}Johannessen</h1>
         <p className="About">Third-year informatics student at the University of Bergen, building full-stack web apps with React, TypeScript, and Python. Two of my projects are now in regular use by friends and colleagues. Open to software development internships and junior developer roles.</p>
         <a className="work-link" href="#projects" onClick={clearFocus}>Explore my projects <span aria-hidden="true">↓</span></a>
       </div>
@@ -74,8 +106,9 @@ function App() {
     </section>
     <ProjectsSection />
     <AboutSection />
-    <ContactSection />
     </main>
+    <ContactSection />
+    </div>
   )
 }
 

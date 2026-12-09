@@ -13,7 +13,9 @@ export type Project = {
   features?: string[]
   origin?: string
   previewImage?: string
-  detailImages?: string[]
+  // Describes what the screenshot shows, for screen readers and image search.
+  previewAlt?: string
+  detailImages?: { src: string; alt: string }[]
   detailDemos?: { src: string; label: string; caption: string }[]
   // Mobile screenshots (390 × 844 at 2x) shown in a swipeable phone frame.
   phoneScreens?: { src: string; label: string; caption: string }[]
@@ -85,7 +87,8 @@ export const projects: Project[] = [
     id: 'dagenstall',
     title: 'Dagens tall',
     codeUrl: 'https://github.com/Felixpj8h/Dagens',
-    previewImage: '/projects/dagenstall.png',
+    previewImage: '/projects/dagenstall.webp',
+    previewAlt: "Dagens tall report form, step 1 of 4: fields for the day's budget and earnings",
     detailDemos: [{ src: dagensDemo, label: 'End-of-day report', caption: "Enter the day's results, review the end-of-day report, and copy it to Teams." }],
     stack: [
       { group: 'Languages', items: ['TypeScript', 'Python'] },
@@ -110,8 +113,9 @@ export const projects: Project[] = [
     id: 'examgen',
     title: 'Examgen',
     codeUrl: 'https://github.com/Felixpj8h/ExamGen',
-    previewImage: '/projects/examgen-upload.png',
-    detailImages: ['/projects/examgen-question.png'],
+    previewImage: '/projects/examgen-upload.webp',
+    previewAlt: 'Examgen upload screen: add an exam PDF and an optional solutions or syllabus PDF, then generate a mock exam with AI solutions',
+    detailImages: [{ src: '/projects/examgen-question.png', alt: 'Examgen practice view: question list and progress on the left, an algorithms question with an answer field and an AI-generated Java solution on the right' }],
     summary: 'Turns old exam PDFs into interactive practice exams with Gemini.',
     status: { text: 'In progress', kind: 'in-progress' },
     overview: 'Examgen turns old exam PDFs into interactive practice exams. Gemini generates a mock exam and practice solutions from the material you upload. You answer each question, track your progress, and compare your answer with the AI solution.',

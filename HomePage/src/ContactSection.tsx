@@ -21,7 +21,8 @@ export default function ContactSection() {
           ))}
         </ul>
         <div className="footer-bottom">
-          <span>© {new Date().getFullYear()} Felix Johannessen</span>
+          {/* Pre-rendered at build time; the year updates with each build. */}
+          <span suppressHydrationWarning>© {new Date().getFullYear()} Felix Johannessen</span>
           <a href="#home">Back to top <span aria-hidden="true">↑</span></a>
         </div>
       </div>

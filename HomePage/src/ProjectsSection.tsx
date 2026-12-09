@@ -73,7 +73,7 @@ function ProjectPreview({ project, number, onExpand, detail = false }: { project
     <div className={`project-preview${detail ? ' project-preview-detail' : ''}`}>
       {image ? (
         <button type="button" className="project-image-button" aria-label={`Expand ${alt}`} onClick={(event) => onExpand(image, alt, event.currentTarget)}>
-          <img src={image} alt={alt} loading="lazy" />
+          <img src={image} alt={project.previewAlt ?? alt} loading="lazy" decoding="async" />
         </button>
       ) : (
         <div className="project-preview-placeholder" role="img" aria-label={`${project.title} image placeholder`}>
@@ -327,7 +327,7 @@ function ProjectPhoneGallery({ project }: { project: Project }) {
   )
 }
 
-function ProjectDetails({ project, number, onExpand }: { project: Project; number: string; onExpand: OpenMedia }) {
+function ProjectDetails({ project, number, open, onExpand }: { project: Project; number: string; open: boolean; onExpand: OpenMedia }) {
   return (
     <div className={`project-details${project.approach || project.workflow || project.features?.length ? ' project-details-explained' : ''}`} id={`${project.id}-details`} role="region" aria-labelledby={`${project.id}-title`}>
       <div className={`project-details-content${!project.approach && !project.workflow && !project.role && !project.highlights?.length ? ' project-details-single-copy' : ''}`}>
@@ -384,18 +384,20 @@ function ProjectDetails({ project, number, onExpand }: { project: Project; numbe
           </>
         )}
       </div>
-      <div className="project-detail-gallery">
+      {/* The text above is always in the page so search engines can read it. The media
+          (screenshots, autoplaying video) only mounts while the details are open. */}
+      {open && <div className="project-detail-gallery">
         {project.phoneScreens?.length ? <ProjectPhoneGallery project={project} /> : project.detailDemos?.length ? <ProjectDemoGallery project={project} onExpand={onExpand} /> : project.detailImages?.length
           ? project.detailImages.map((image, index) => (
-            <div className="project-preview project-preview-detail project-preview-detail-image" key={image}>
-              <button type="button" className="project-image-button" aria-label={`Expand ${project.title} detail image ${index + 1}`} onClick={(event) => onExpand(image, `${project.title} detail image ${index + 1}`, event.currentTarget)}>
-                <img src={image} alt={`${project.title} detail image ${index + 1}`} loading="lazy" />
+            <div className="project-preview project-preview-detail project-preview-detail-image" key={image.src}>
+              <button type="button" className="project-image-button" aria-label={`Expand ${project.title} detail image ${index + 1}`} onClick={(event) => onExpand(image.src, `${project.title} detail image ${index + 1}`, event.currentTarget)}>
+                <img src={image.src} alt={image.alt} loading="lazy" decoding="async" />
               </button>
             </div>
           ))
           : <ProjectPreview project={project} number={number} onExpand={onExpand} detail />}
         {project.detailCaption && <p className="gallery-caption">{project.detailCaption}</p>}
-      </div>
+      </div>}
     </div>
   )
 }
@@ -507,15 +509,15 @@ export default function ProjectsSection() {
                     >
                       {isOpen ? 'Close details' : 'View details'} <span aria-hidden="true">{isOpen ? '−' : '+'}</span>
                       </button>
-                      {project.codeUrl && <a className="project-toggle" href={project.codeUrl} target="_blank" rel="noopener noreferrer" aria-label={`View ${project.title} code on GitHub`}>View code <span aria-hidden="true">↗</span></a>}
-                      {project.demoUrl && <a className="project-toggle" href={project.demoUrl} target="_blank" rel="noopener noreferrer" aria-label="Try the live demo">Live demo<span aria-hidden="true">↗</span></a>}
+                      {project.codeUrl && <a className="project-toggle" href={project.codeUrl} target="_blank" rel="noopener noreferrer" aria-label={`View code for ${project.title} on GitHub`}>View code <span aria-hidden="true">↗</span></a>}
+                      {project.demoUrl && <a className="project-toggle" href={project.demoUrl} target="_blank" rel="noopener noreferrer" aria-label={`Live demo of ${project.title}`}>Live demo<span aria-hidden="true">↗</span></a>}
                       {project.liveUrl && <a className="project-toggle" href={project.liveUrl} target="_blank" rel="noopener noreferrer">Live project <span aria-hidden="true">↗</span></a>}
                     </div>
                     <ProjectStack project={project} />
                   </div>
                 </div>
                 <div hidden={!isOpen}>
-                  {isOpen && <ProjectDetails project={project} number={number} onExpand={openMedia} />}
+                  <ProjectDetails project={project} number={number} open={isOpen} onExpand={openMedia} />
                 </div>
               </article>
             )
